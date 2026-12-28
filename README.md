@@ -13,15 +13,11 @@ $$
 + 2\zeta\omega_0\dot{\theta}(t)
 + \omega_0^2\theta(t) = 0
 $$
-
 with the initial conditions:
-
 $$
 \theta(0) = A, \qquad \dot{\theta}(0) = 0.
 $$
-
 where:
-
 - $\theta(t)$: Angular displacement
 - $\zeta$: Damping ratio
 - $\omega_0$: Undamped natural angular frequency
