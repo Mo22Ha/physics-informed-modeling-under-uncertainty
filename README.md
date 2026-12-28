@@ -1,3 +1,4 @@
+
 # Physics-Informed Modeling Under Uncertainty
 
 **Standalone synthetic methodological demonstration. No KUKA measurements, private research code or empirical robot validation.**
@@ -9,25 +10,49 @@ Can a correct dynamics model still give unreliable forecasts when the sensor obs
 A small torsional oscillator satisfies
 
 $$
-\ddot{\theta}(t)
-+ 2\zeta\omega_0\dot{\theta}(t)
-+ \omega_0^2\theta(t) = 0
+\ddot{\theta}(t) + 2\zeta\omega_0\dot{\theta}(t) + \omega_0^2\theta(t) = 0
 $$
+
 with the initial conditions:
+
 $$
 \theta(0) = A, \qquad \dot{\theta}(0) = 0.
 $$
+
 where:
+
 - $\theta(t)$: Angular displacement
 - $\zeta$: Damping ratio
 - $\omega_0$: Undamped natural angular frequency
 - $A$: Initial angular displacement
 
-This is an idealized, unforced, linear rotational spring–damper. An ideal single-axis sensor observes the **linearized tangential** acceleration:
+This is an idealized, unforced, linear rotational spring–damper. An ideal single-axis sensor observes the **linearized tangential acceleration**:
 
-\[y(t)=r\cos\phi\,\ddot\theta(t)+\epsilon(t)=\beta q(t;\omega,\zeta)+\epsilon(t),\quad\beta=rA\cos\phi.\]
+$$
+y(t) = r\cos(\phi)\ddot{\theta}(t) + \epsilon(t) = \beta q(t;\omega_0,\zeta) + \epsilon(t)
+$$
 
-Here q is the unit-initial-angle angular acceleration. The small-angle sensor model neglects centripetal terms, gravity, changing projection during motion and real hardware filtering. It is not a full accelerometer model. Noise is independent Gaussian with SD 0.05 m/s². Radius is 0.5 m, initial angle 0.1 rad, frequency 6 rad/s, damping ratio 0.03 and projection angle 30 degrees.
+where
+
+$$
+\beta = rA\cos(\phi).
+$$
+
+Here, $q$ is the unit-initial-angle angular acceleration. The small-angle sensor model neglects centripetal terms, gravity, changing projection during motion and real hardware filtering. It is not a full accelerometer model.
+
+Noise is independent Gaussian with a standard deviation of $0.05\,\mathrm{m/s^2}$.
+
+The physical parameters are:
+
+| Parameter | Symbol | Value |
+|---|---|---|
+| Radius | $r$ | $0.5\,\mathrm{m}$ |
+| Initial angle | $A$ | $0.1\,\mathrm{rad}$ |
+| Natural angular frequency | $\omega_0$ | $6\,\mathrm{rad/s}$ |
+| Damping ratio | $\zeta$ | $0.03$ |
+| Sensor projection angle | $\phi$ | $30^\circ$ |
+| Noise standard deviation | $\sigma$ | $0.05\,\mathrm{m/s^2}$ |
+
 
 ## Reproduce
 
