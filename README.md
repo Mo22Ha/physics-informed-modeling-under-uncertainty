@@ -8,7 +8,24 @@ Can a correct dynamics model still give unreliable forecasts when the sensor obs
 
 A small torsional oscillator satisfies
 
-\[\ddot\theta+2\zeta\omega\dot\theta+\omega^2\theta=0,\quad\theta(0)=A,\quad\dot\theta(0)=0.\]
+$$
+\ddot{\theta}(t)
++ 2\zeta\omega_0\dot{\theta}(t)
++ \omega_0^2\theta(t) = 0
+$$
+
+with the initial conditions:
+
+$$
+\theta(0) = A, \qquad \dot{\theta}(0) = 0.
+$$
+
+where:
+
+- $\theta(t)$: Angular displacement
+- $\zeta$: Damping ratio
+- $\omega_0$: Undamped natural angular frequency
+- $A$: Initial angular displacement
 
 This is an idealized, unforced, linear rotational spring–damper. An ideal single-axis sensor observes the **linearized tangential** acceleration:
 
